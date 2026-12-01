@@ -5,20 +5,7 @@ difficulty: beginner
 order: 1
 
 scene:
-  widget: diagram
-  nodes:
-    - { id: app, label: Your app, sub: one container, x: 18, y: 50 }
-    - { id: server, label: One server, sub: manual operations, x: 50, y: 50 }
-    - { id: traffic, label: Traffic spike, sub: capacity runs out, x: 82, y: 24 }
-    - { id: failure, label: Server failure, sub: app goes offline, x: 82, y: 76 }
-    - { id: cluster, label: Kubernetes cluster, sub: desired state + automation, x: 50, y: 50 }
-  edges: [[app, server], [server, traffic], [server, failure], [app, cluster]]
-  active:
-    - [app]
-    - [app, server]
-    - [app, server, traffic]
-    - [app, server, failure]
-    - [app, cluster]
+  widget: kubernetesStory
 
 steps:
   - kind: STORY
