@@ -110,7 +110,8 @@ export default function StepPlayer({ course, tree, lesson, prev, next }) {
 
   const scene = current.viz || lesson.scene; // per-step override, else lesson scene
   const doneCount = Object.keys(done).length;
-  const atLast = step === total - 1;\n  const cinematic = course.slug === 'kubernetes';
+  const atLast = step === total - 1;
+  const cinematic = course.slug === 'kubernetes';
 
   return (
     <div className={`player ${cinematic ? 'player--cinema' : ''} ${navOpen ? 'is-navopen' : ''}`} data-accent={course.accent}>
