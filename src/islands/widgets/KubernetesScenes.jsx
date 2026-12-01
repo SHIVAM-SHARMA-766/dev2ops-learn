@@ -1,5 +1,5 @@
 import React from 'react';
-import './kubernetes-scenes.css';
+import '../../styles/kubernetes-scenes.css';
 
 const stages = [
   { title: 'A workload is requested', detail: 'kubectl sends the manifest to the API server.' },
