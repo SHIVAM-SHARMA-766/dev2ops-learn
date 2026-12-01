@@ -5,12 +5,7 @@ difficulty: beginner
 order: 1
 
 scene:
-  widget: stagedReveal
-  items:
-    - { label: Pod object created, note: The API server accepts the Pod specification. }
-    - { label: Node assigned, note: The scheduler binds the Pod to a worker node. }
-    - { label: Container starting, note: The kubelet asks the runtime to start the container. }
-    - { label: Pod running, note: The container is running; readiness is a separate signal. }
+  widget: podLifecycle
 
 steps:
   - kind: CONCEPT
