@@ -12,19 +12,19 @@ const stages = [
 export function KubernetesCluster({ activeStep = 0 }) {
   const step = Math.max(0, Math.min(4, activeStep));
   const labels = ['kubectl', 'API server', 'etcd', 'Scheduler', 'Kubelet', 'Pod'];
-  const positions = [[8,48],[34,48],[34,15],[59,48],[82,48],[94,77]];
+  // Coordinates are node centres in the 1000×520 viewBox. Keep every card inside its plane.
+  const positions = [[100,240],[290,240],[500,125],[500,285],[820,240],[870,385]];
   const edges = [[0,1],[1,2],[1,3],[3,4],[4,5]];
   return <div className="kube-scene">
     <div className="kube-scene__top"><span className="kube-eyebrow">KUBERNETES CONTROL FLOW</span><span className="kube-live"><i/> CLUSTER ONLINE</span></div>
-    <svg className="kube-map" viewBox="0 0 1000 520" role="img" aria-label="Kubernetes control plane and worker node architecture">
-      <defs><linearGradient id="kubePlane" x1="0" x2="1"><stop stopColor="#7867f5" stopOpacity=".13"/><stop offset="1" stopColor="#4e9cff" stopOpacity=".08"/></linearGradient><filter id="kubeGlow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-      <rect x="205" y="30" width="500" height="260" rx="24" className="kube-boundary"/><text x="230" y="58" className="kube-boundary-label">CONTROL PLANE</text>
-      <rect x="735" y="30" width="245" height="420" rx="24" className="kube-worker"/><text x="760" y="58" className="kube-boundary-label">WORKER NODE</text>
-      {edges.map(([a,b],i)=>{const p=positions[a],q=positions[b];return <g key={i}><path d={`M ${p[0]*10} ${p[1]*5.2} L ${q[0]*10} ${q[1]*5.2}`} className={step>=i+1?'kube-edge is-lit':'kube-edge'}/>{step===i+1&&<circle r="6" className="kube-pulse"><animateMotion dur="1.3s" repeatCount="indefinite" path={`M ${p[0]*10} ${p[1]*5.2} L ${q[0]*10} ${q[1]*5.2}`}/></circle>}</g>})}
-      {labels.map((label,i)=>{const [x,y]=positions[i];const lit=step>=Math.min(i,4);return <g key={label} transform={`translate(${x*10-65},${y*5.2-30})`} className={`kube-node ${lit?'is-lit':''}`}><rect width="130" height="60" rx="13"/><circle cx="20" cy="20" r="5"/><text x="65" y="27" textAnchor="middle">{label}</text><text x="65" y="44" textAnchor="middle" className="kube-node-sub">{['CLIENT','API / AUTH','CLUSTER STATE','PLACEMENT','NODE AGENT','WORKLOAD'][i]}</text></g>})}
-      <text x="240" y="250" className="kube-caption">Makes decisions · stores desired state</text><text x="760" y="420" className="kube-caption">Runs application Pods</text>
-    </svg>
-    <div className="kube-scene__footer"><div><span className="kube-eyebrow">CURRENT EVENT</span><strong>{stages[step].title}</strong><p>{stages[step].detail}</p></div><span className="kube-step">{String(step+1).padStart(2,'0')} / 05</span></div>
+    <div className="kube-map-scroll" role="region" aria-label="Scrollable Kubernetes architecture diagram" tabIndex="0"><svg className="kube-map" viewBox="0 0 1000 520" role="img" aria-label="Kubernetes control plane and worker node architecture">
+      <rect x="205" y="30" width="520" height="440" rx="24" className="kube-boundary"/><text x="230" y="58" className="kube-boundary-label">CONTROL PLANE</text>
+      <rect x="750" y="30" width="230" height="440" rx="24" className="kube-worker"/><text x="775" y="58" className="kube-boundary-label">WORKER NODE</text>
+      {edges.map(([a,b],i)=>{const p=positions[a],q=positions[b];return <g key={i}><path d={`M ${p[0]*10} ${p[1]*5.2} L ${q[0]*10} ${q[1]*5.2}`} className={step>=i+1?'kube-edge is-lit':'kube-edge'}/>{step===i+1&&<circle r="6" className="kube-pulse"><animateMotion dur="1.3s" repeatCount="indefinite" path={`M ${p[0]} ${p[1]} L ${q[0]} ${q[1]}`}/></circle>}</g>})}
+      {labels.map((label,i)=>{const [x,y]=positions[i];const lit=step>=Math.min(i,4);return <g key={label} transform={`translate(${x-65},${y-30})`} className={`kube-node ${lit?'is-lit':''}`}><rect width="130" height="60" rx="13"/><circle cx="20" cy="20" r="5"/><text x="65" y="27" textAnchor="middle">{label}</text><text x="65" y="44" textAnchor="middle" className="kube-node-sub">{['CLIENT','API / AUTH','CLUSTER STATE','PLACEMENT','NODE AGENT','WORKLOAD'][i]}</text></g>})}
+      <text x="230" y="445" className="kube-caption">Makes decisions · stores desired state</text><text x="775" y="445" className="kube-caption">Runs application Pods</text>
+    </svg></div>
+    <div className="kube-scene__footer"><div aria-live="polite" aria-atomic="true"><span className="kube-eyebrow">CURRENT EVENT</span><strong>{stages[step].title}</strong><p>{stages[step].detail}</p></div><span className="kube-step">{String(step+1).padStart(2,'0')} / 05</span></div>
   </div>;
 }
 
