@@ -1,0 +1,15 @@
+{
+  "title": "Kubernetes — From Zero to Production",
+  "tagline": "Understand orchestration by watching a cluster think, schedule, recover and scale.",
+  "description": "A visual, story-led Kubernetes course. Follow an application from one fragile server to a resilient cluster through animated architecture, Pod lifecycle and hands-on simulations.",
+  "level": "Beginner → Advanced",
+  "icon": "☸️",
+  "accent": "violet",
+  "status": "draft",
+  "order": 2,
+  "chapters": [
+    { "slug": "the-orchestration-problem", "title": "Why orchestration exists" },
+    { "slug": "inside-the-cluster", "title": "Inside a Kubernetes cluster" },
+    { "slug": "your-first-pod", "title": "Your first Pod" }
+  ]
+}
