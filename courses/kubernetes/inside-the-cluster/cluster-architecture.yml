@@ -5,15 +5,7 @@ difficulty: beginner
 order: 1
 
 scene:
-  widget: packetJourney
-  nodes:
-    - { id: kubectl, label: kubectl, sub: your request, x: 12, y: 50, icon: terminal }
-    - { id: api, label: API server, sub: cluster front door, x: 34, y: 50, logo: kubernetes }
-    - { id: etcd, label: etcd, sub: cluster state, x: 55, y: 18 }
-    - { id: scheduler, label: Scheduler, sub: chooses a node, x: 57, y: 78 }
-    - { id: kubelet, label: Kubelet, sub: runs the Pod, x: 82, y: 50 }
-    - { id: pod, label: Pod, sub: your workload, x: 95, y: 78 }
-  path: [kubectl, api, scheduler, kubelet, pod]
+  widget: kubernetesCluster
 
 steps:
   - kind: OVERVIEW
@@ -21,7 +13,7 @@ steps:
     label: Cluster map
     body: >
       A Kubernetes cluster has a **control plane** and one or more **worker
-      nodes**. The control plane makes global decisions and stores the desired
+      nodes**. The control plane makes global decisions and stores desired
       state. Worker nodes provide the place where your Pods run.
   - kind: REQUEST
     title: kubectl talks to the API server
