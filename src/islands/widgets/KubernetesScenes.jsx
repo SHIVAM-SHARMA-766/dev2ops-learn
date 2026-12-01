@@ -15,7 +15,7 @@ export function KubernetesCluster({ activeStep = 0 }) {
   // Coordinates are node centres in the 1000×520 viewBox. Keep every card inside its plane.
   const positions = [[100,240],[290,240],[500,125],[500,285],[820,240],[870,385]];
   const edges = [[0,1],[1,2],[1,3],[3,4],[4,5]];
-  return <div className="kube-scene">
+  return <div className={`kube-scene kube-scene--step-${step}`}>
     <div className="kube-scene__top"><span className="kube-eyebrow">KUBERNETES CONTROL FLOW</span><span className="kube-live"><i/> CLUSTER ONLINE</span></div>
     <div className="kube-map-scroll" role="region" aria-label="Scrollable Kubernetes architecture diagram" tabIndex="0"><svg className="kube-map" viewBox="0 0 1000 520" role="img" aria-label="Kubernetes control plane and worker node architecture">
       <rect x="205" y="30" width="520" height="440" rx="24" className="kube-boundary"/><text x="230" y="58" className="kube-boundary-label">CONTROL PLANE</text>
@@ -37,7 +37,7 @@ export function KubernetesStory({ activeStep = 0 }) {
     {name:'Server failure',sub:'The machine disappears',status:'Offline'},
     {name:'Kubernetes',sub:'Desired state: 3 replicas',status:'Reconciling'},
   ];
-  return <div className="kube-story">
+  return <div className={`kube-story kube-story--scene-${step}`}>
     <div className="kube-story__sky"><span className="kube-eyebrow">FROM ONE SERVER TO ORCHESTRATION</span><span className="kube-story__counter">SCENARIO 0{step+1}</span></div>
     <div className="kube-story__visual">
       <div className={`kube-server ${step===3?'is-down':''}`}><div className="kube-server__lights"><i/><i/><i/></div><div className="kube-server__rack"><b/><b/><b/></div><strong>{step>=4?'CONTROL PLANE':'YOUR SERVER'}</strong><small>{step===3?'UNREACHABLE':'INSTANCE · 01'}</small></div>
@@ -54,5 +54,5 @@ export function KubernetesStory({ activeStep = 0 }) {
 export function PodLifecycle({ activeStep = 0 }) {
   const step=Math.max(0,Math.min(4,activeStep));
   const states=['Manifest accepted','Waiting for scheduling','Assigned to worker-02','Container starting','Running · not yet necessarily ready'];
-  return <div className="kube-lifecycle"><div className="kube-lifecycle__head"><span className="kube-eyebrow">POD LIFECYCLE</span><span className="kube-live"><i/> SIMULATED</span></div><div className="kube-lifecycle__track">{states.map((s,i)=><div key={s} className={`kube-life-step ${i<step?'is-done':''} ${i===step?'is-current':''}`}><span>{i<step?'✓':String(i+1).padStart(2,'0')}</span><b>{['Created','Pending','Scheduled','Starting','Running'][i]}</b><small>{s}</small></div>)}</div><div className="kube-lifecycle__pod"><div className="kube-pod-icon"><i/><i/><i/></div><div><strong>web-7d9f8c</strong><small>worker-02 · nginx:1.27</small></div><span className="kube-pod-state">{['Created','Pending','Scheduled','ContainerCreating','Running'][step]}</span></div><p className="kube-lifecycle__note">A Running Pod phase does not guarantee readiness. Readiness probes determine when the workload should receive traffic.</p></div>;
+  return <div className={`kube-lifecycle kube-lifecycle--step-${step}`}><div className="kube-lifecycle__head"><span className="kube-eyebrow">POD LIFECYCLE</span><span className="kube-live"><i/> SIMULATED</span></div><div className="kube-lifecycle__track">{states.map((s,i)=><div key={s} className={`kube-life-step ${i<step?'is-done':''} ${i===step?'is-current':''}`}><span>{i<step?'✓':String(i+1).padStart(2,'0')}</span><b>{['Created','Pending','Scheduled','Starting','Running'][i]}</b><small>{s}</small></div>)}</div><div className="kube-lifecycle__pod"><div className="kube-pod-icon"><i/><i/><i/></div><div><strong>web-7d9f8c</strong><small>worker-02 · nginx:1.27</small></div><span className="kube-pod-state">{['Created','Pending','Scheduled','ContainerCreating','Running'][step]}</span></div><p className="kube-lifecycle__note">A Running Pod phase does not guarantee readiness. Readiness probes determine when the workload should receive traffic.</p></div>;
 }
