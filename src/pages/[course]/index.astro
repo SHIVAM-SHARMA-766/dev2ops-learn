@@ -14,51 +14,96 @@ const first = course.chapters.flatMap((ch) => ch.lessons)[0];
 <Base title={course.title} accent={course.accent} active="courses">
   <div class="co" data-accent={course.accent} data-course={course.slug}>
     <a class="co__back mono" href="/">← All courses</a>
-    <div class="co__head">
-      <span class="co__icon">{course.icon || '◆'}</span>
-      <div>
-        <h1 class="co__title">{course.title}</h1>
-        <p class="co__tagline">{course.description}</p>
+
+    <section class="co__hero" aria-labelledby="course-title">
+      <div class="co__hero-copy">
+        <div class="co__eyebrow"><span class="co__eyebrow-dot"></span> THE DEV2OPS LEARNING PATH <span class="co__eyebrow-line"></span> 01 / ENGINEERING</div>
+        <div class="co__hero-kicker"><span class="co__icon">{course.icon || '◆'}</span><span>INTERACTIVE COURSE</span><span class="co__kicker-dot">·</span><span>{course.level || 'All levels'}</span></div>
+        <h1 class="co__title" id="course-title">{course.title}</h1>
+        <p class="co__tagline">{course.tagline || course.description}</p>
         <div class="co__meta mono">
-          {course.level && <span class="badge badge--accent">{course.level}</span>}
-          <span>{course.lessonCount} lessons</span>
-          <span>{course.chapters.length} chapters</span>
+          <span><b>{course.chapters.length.toString().padStart(2, '0')}</b> chapters</span>
+          <i></i>
+          <span><b>{course.lessonCount.toString().padStart(2, '0')}</b> lessons</span>
+          <i></i>
+          <span><b>VISUAL</b> + hands-on</span>
+        </div>
+        <div class="co__hero-actions">
+          <a class="btn btn--accent co__start" href={first ? first.path : '#'} data-firstpath={first ? first.path : ''}>Start learning <span aria-hidden="true">↗</span></a>
+          <span class="co__hero-note"><span class="co__note-spark">✳</span> Learn by seeing systems work</span>
         </div>
       </div>
-    </div>
 
-    <div class="co__progress" hidden>
+      <div class="co__hero-art" aria-label="Illustration of a Kubernetes cluster coordinating application Pods" role="img">
+        <div class="co__art-glow"></div>
+        <div class="co__art-orbit co__art-orbit--one"></div>
+        <div class="co__art-orbit co__art-orbit--two"></div>
+        <div class="co__art-label co__art-label--top"><span></span> CLUSTER / ONLINE</div>
+        <svg class="co__art-connectors" viewBox="0 0 520 390" aria-hidden="true">
+          <path d="M260 184 L116 92 M260 184 L404 92 M260 184 L116 290 M260 184 L404 290" />
+          <path d="M116 92 L116 290 M404 92 L404 290" class="co__art-dash" />
+          <circle cx="260" cy="184" r="5"/><circle cx="116" cy="92" r="4"/><circle cx="404" cy="92" r="4"/><circle cx="116" cy="290" r="4"/><circle cx="404" cy="290" r="4"/>
+        </svg>
+        <div class="co__art-core">
+          <div class="co__core-mark">☸</div>
+          <strong>KUBERNETES</strong>
+          <small>CONTROL PLANE</small>
+          <span class="co__core-pulse"></span>
+        </div>
+        <div class="co__art-node co__art-node--api"><span class="co__node-icon">⌘</span><b>API SERVER</b><small>the front door</small></div>
+        <div class="co__art-node co__art-node--sched"><span class="co__node-icon">◈</span><b>SCHEDULER</b><small>places workloads</small></div>
+        <div class="co__art-node co__art-node--pod1"><span class="co__pod-glyph"><i></i><i></i><i></i></span><b>web-pod</b><small>RUNNING</small></div>
+        <div class="co__art-node co__art-node--pod2"><span class="co__pod-glyph"><i></i><i></i><i></i></span><b>api-pod</b><small>RUNNING</small></div>
+        <div class="co__art-label co__art-label--bottom">DESIRED STATE <b>→</b> ACTUAL STATE</div>
+        <span class="co__art-star co__art-star--one">✳</span><span class="co__art-star co__art-star--two">✦</span>
+      </div>
+      <div class="co__hero-bottom"><span>01 — BUILD YOUR CLUSTER MENTAL MODEL</span><span>SCROLL TO EXPLORE <b>↓</b></span></div>
+    </section>
+
+    <section class="co__progress" hidden aria-label="Your course progress">
+      <div class="co__progress-top"><div><span class="co__section-eyebrow">YOUR MOMENTUM</span><strong>You're making progress.</strong></div><span class="co__progresstext mono"></span></div>
       <div class="co__progressbar"><span></span></div>
-      <span class="co__progresstext mono"></span>
-      <button class="co__reset mono" type="button">Reset</button>
-    </div>
+      <button class="co__reset mono" type="button">Reset progress</button>
+    </section>
 
-    <a class="btn btn--accent co__start" href={first ? first.path : '#'} data-firstpath={first ? first.path : ''}>
-      Start the course →
-    </a>
+    <section class="co__curriculum" aria-labelledby="curriculum-title">
+      <div class="co__section-head">
+        <div><span class="co__section-eyebrow">THE CURRICULUM</span><h2 id="curriculum-title">From first principles<br/><em>to production thinking.</em></h2></div>
+        <div class="co__curriculum-aside"><span class="co__curriculum-count">{String(course.chapters.length).padStart(2, '0')}</span><span>CHAPTERS<br/>IN THIS PATH</span></div>
+      </div>
+      <ol class="co__chapters">
+        {course.chapters.map((ch, i) => (
+          <li class="co__chapter" data-chapter={ch.slug}>
+            <div class="co__chapter-visual" aria-hidden="true">
+              <span class="co__chapter-orb"></span>
+              <span class="co__chapter-index">{String(i + 1).padStart(2, '0')}</span>
+              <span class="co__chapter-glyph">{['⌘', '◈', '▦', '⇄', '◉', '⌁'][i % 6]}</span>
+              <span class="co__chapter-visual-caption">K8S / {String(i + 1).padStart(2, '0')}</span>
+            </div>
+            <div class="co__chapter-content">
+              <div class="co__chapterhead">
+                <span class="co__chapter-label mono">CHAPTER {String(i + 1).padStart(2, '0')}</span>
+                <span class="co__chaptercount mono" data-total={ch.lessons.length}>{ch.lessons.length} lessons</span>
+              </div>
+              <h3>{ch.title}</h3>
+              <ul class="co__lessons">
+                {ch.lessons.map((l, j) => (
+                  <li>
+                    <a href={l.path} class="co__lesson" data-key={`${ch.slug}/${l.slug}`}>
+                      <span class="co__lessontick" aria-hidden="true">↗</span>
+                      <span class="co__lessontitle">{l.title}</span>
+                      <span class="co__lessonmeta mono">{l.minutes ? `${l.minutes} MIN` : 'LESSON'}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
 
-    <ol class="co__chapters">
-      {course.chapters.map((ch, i) => (
-        <li class="co__chapter card" data-chapter={ch.slug}>
-          <div class="co__chapterhead mono">
-            <span class="co__chapternum">{String(i + 1).padStart(2, '0')}</span>
-            {ch.title}
-            <span class="co__chaptercount" data-total={ch.lessons.length}>{ch.lessons.length} lessons</span>
-          </div>
-          <ul class="co__lessons">
-            {ch.lessons.map((l) => (
-              <li>
-                <a href={l.path} class="co__lesson" data-key={`${ch.slug}/${l.slug}`}>
-                  <span class="co__lessontick" aria-hidden="true">○</span>
-                  <span class="co__lessontitle">{l.title}</span>
-                  <span class="co__lessonmeta mono">{l.minutes ? `${l.minutes} min` : ''}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </li>
-      ))}
-    </ol>
+    <div class="co__endcap"><span class="co__endcap-mark">☸</span><div><strong>A cluster is more than machines.</strong><p>It's a system that keeps reconciling toward the state you asked for.</p></div><span class="co__endcap-code mono">kubectl apply -f .</span></div>
   </div>
 
   <script is:inline>
@@ -90,13 +135,11 @@ const first = course.chapters.flatMap((ch) => ch.lessons)[0];
         p.querySelector('.co__progressbar span').style.width = (total ? (doneCount / total) * 100 : 0) + '%';
         p.querySelector('.co__progresstext').textContent = doneCount + ' / ' + total + ' complete';
       }
-      // Start -> Resume at the last opened lesson
       if (cp.last) {
         const btn = root.querySelector('.co__start');
         btn.href = cp.last;
-        btn.textContent = (doneCount >= total && total ? 'Review the course →' : 'Resume →');
+        btn.innerHTML = (doneCount >= total && total ? 'Review the course <span aria-hidden="true">↗</span>' : 'Resume learning <span aria-hidden="true">↗</span>');
       }
-      // Reset this course's progress
       const resetBtn = root.querySelector('.co__reset');
       resetBtn?.addEventListener('click', () => {
         if (!confirm('Reset your progress for this course? This clears completed lessons on this device.')) return;
@@ -111,33 +154,3 @@ const first = course.chapters.flatMap((ch) => ch.lessons)[0];
     })();
   </script>
 </Base>
-
-<style>
-  .co { max-width: 760px; }
-  .co__back { color: var(--ink-soft); text-decoration: none; font-size: 13px; }
-  .co__head { display: flex; gap: 18px; align-items: flex-start; margin: 20px 0 18px; }
-  .co__icon { width: 60px; height: 60px; border-radius: 14px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-size: 30px; flex: none; }
-  .co__title { font-size: 30px; margin: 0 0 6px; letter-spacing: -0.02em; }
-  .co__tagline { color: var(--ink-soft); margin: 0 0 10px; }
-  .co__meta { display: flex; gap: 10px; align-items: center; font-size: 12px; color: var(--ink-faint); }
-  .co__progress { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; }
-  .co__progress[hidden] { display: none; }
-  .co__progressbar { flex: 1; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
-  .co__progressbar span { display: block; width: 0; height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.4s ease; }
-  .co__progresstext { font-size: 12px; color: var(--ink-soft); white-space: nowrap; }
-  .co__reset { font-size: 11px; color: var(--ink-faint); background: none; border: 1px solid var(--line); padding: 3px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
-  .co__reset:hover { color: var(--accent-red); border-color: var(--accent-red); }
-  .co__start { margin-bottom: 26px; }
-  .co__chapters { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-  .co__chapterhead { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); font-weight: 600; font-size: 14px; }
-  .co__chapternum { color: var(--accent); }
-  .co__chaptercount { margin-left: auto; color: var(--ink-faint); font-weight: 400; font-size: 12px; padding: 2px 9px; border-radius: 999px; }
-  .co__chaptercount.is-done { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
-  .co__lessons { list-style: none; margin: 0; padding: 6px; }
-  .co__lesson { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px; text-decoration: none; color: var(--ink); }
-  .co__lesson:hover { background: var(--surface-2); }
-  .co__lessontick { color: var(--ink-faint); font-size: 12px; width: 14px; text-align: center; flex: none; }
-  .co__lesson.is-done .co__lessontick { color: var(--accent); }
-  .co__lessontitle { flex: 1; }
-  .co__lessonmeta { color: var(--ink-faint); font-size: 12px; }
-</style>
