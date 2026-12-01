@@ -92,7 +92,7 @@ export default function StepPlayer({ course, tree, lesson, prev, next }) {
   useEffect(() => {
     if (!playing) return;
     if (step >= total - 1) { setPlaying(false); return; }
-    const t = setTimeout(() => setStep((s) => Math.min(total - 1, s + 1)), 2600);
+    const t = setTimeout(() => setStep((s) => Math.min(total - 1, s + 1)), course.slug === 'kubernetes' ? 5200 : 2600);
     return () => clearTimeout(t);
   }, [playing, step, total]);
 
@@ -111,9 +111,10 @@ export default function StepPlayer({ course, tree, lesson, prev, next }) {
   const scene = current.viz || lesson.scene; // per-step override, else lesson scene
   const doneCount = Object.keys(done).length;
   const atLast = step === total - 1;
+  const cinematic = course.slug === 'kubernetes';
 
   return (
-    <div className={`player ${navOpen ? 'is-navopen' : ''}`} data-accent={course.accent}>
+    <div className={`player ${cinematic ? 'player--cinema' : ''} ${navOpen ? 'is-navopen' : ''}`} data-accent={course.accent}>
       {toast && <div className="player__toast mono" role="status">{toast}</div>}
       {navOpen && <div className="player__scrim" onClick={() => setNavOpen(false)} />}
       {/* ---- left: chapter tree + progress ---- */}
@@ -210,7 +211,16 @@ export default function StepPlayer({ course, tree, lesson, prev, next }) {
         </div>
 
         <div className="stage__canvas card">
-          <Scene scene={scene} activeStep={step} steps={steps} />
+          {cinematic && (
+            <>
+              <div className="cinema__topline"><span><i /> KUBERNETES FIELD FILM</span><span>SCENE {String(step + 1).padStart(2, '0')} <b>/ {String(total).padStart(2, '0')}</b></span></div>
+              <div className="cinema__progress"><span style={{ width: `${total ? ((step + 1) / total) * 100 : 0}%` }} /></div>
+            </>
+          )}
+          <div className={cinematic ? 'stage__scene stage__scene--cinema' : 'stage__scene'} key={cinematic ? `${lesson.chapter}-${lesson.slug}-${step}` : undefined}>
+            <Scene scene={scene} activeStep={step} steps={steps} />
+          </div>
+          {cinematic && <div className="cinema__caption"><span className="cinema__caption-index">{String(step + 1).padStart(2, '0')}</span><span>{current.label || current.title}</span><span className="cinema__caption-live">NOW PLAYING</span></div>}
         </div>
 
         <div className="stage__timeline">
@@ -221,7 +231,7 @@ export default function StepPlayer({ course, tree, lesson, prev, next }) {
                 onClick={() => (atLast ? (go(0), setPlaying(true)) : setPlaying((p) => !p))}
                 title={playing ? 'Pause (space)' : 'Play (space)'}
               >
-                {playing ? '❚❚ Pause' : atLast ? '↺ Replay' : '▶ Play'}
+                {playing ? '❚❚ Pause film' : atLast ? '↺ Replay film' : cinematic ? '▶ Play film' : '▶ Play'}
               </button>
               In this lesson
             </span>
