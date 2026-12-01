@@ -36,3 +36,33 @@
 .kube-lifecycle__pod{display:flex;align-items:center;gap:14px;padding:17px;border:1px solid #8c7cf088;background:var(--surface);border-radius:14px}.kube-pod-icon{width:46px;height:46px;border-radius:12px;background:#8c7cf022;display:flex;align-items:center;justify-content:center;gap:3px}.kube-pod-icon i{width:6px;height:18px;border-radius:3px;background:#8c7cf0}.kube-lifecycle__pod strong,.kube-lifecycle__pod small{display:block}.kube-lifecycle__pod small{color:var(--ink-faint);font-size:11px;margin-top:4px}.kube-pod-state{margin-left:auto;font:700 11px var(--font-mono);color:#8c7cf0}.kube-lifecycle__note{font-size:12px;line-height:1.6;color:var(--ink-soft);padding:12px 14px;border-left:3px solid #8c7cf0;background:#8c7cf014;border-radius:0 8px 8px 0}
 @media(max-width:650px){.kube-map{min-height:240px}.kube-node text{font-size:15px}.kube-story__visual{min-height:290px;padding:25px 2%;gap:8px}.kube-server{width:120px;min-height:145px}.kube-app{width:78px;height:86px}.kube-alert{right:2%;font-size:9px}.kube-lifecycle__track{gap:4px}.kube-life-step small{font-size:9px}.kube-life-step b{font-size:10px}.kube-life-step:after{right:-5px;left:28px}.kube-life-step>span{width:26px;height:26px}.kube-lifecycle__pod{padding:12px}.kube-pod-state{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.kube-scene *,.kube-story *,.kube-lifecycle *{animation:none!important;transition:none!important}}
+
+
+/* UX polish: keep the architecture legible instead of shrinking labels on phones. */
+.kube-map-scroll{width:100%;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#8c7cf088 transparent}
+.kube-map{min-width:720px;max-height:none;margin:12px 0}
+.kube-map-scroll:focus-visible{outline:2px solid #8c7cf0;outline-offset:4px;border-radius:12px}
+.kube-scene__footer{align-items:flex-start}
+.kube-scene__footer>div{min-width:0}
+.kube-scene__footer strong{line-height:1.4}
+.kube-node rect{transition:stroke .25s,fill .25s}
+.kube-node.is-lit rect{fill:color-mix(in srgb,var(--surface) 88%,#8c7cf0 12%)}
+.kube-story__visual{border:1px solid var(--line);border-radius:18px}
+.kube-app{transition:opacity .3s,border-color .3s,transform .3s}
+.kube-lifecycle__track{padding:0 2px}
+.kube-life-step small{max-width:150px}
+@media(max-width:650px){
+  .kube-scene,.kube-story,.kube-lifecycle{min-width:0}
+  .kube-scene__top,.kube-lifecycle__head,.kube-story__sky{align-items:flex-start}
+  .kube-map{min-width:720px}
+  .kube-scene__footer,.kube-story__bottom{padding:13px;gap:10px}
+  .kube-story__visual{min-height:270px;padding:20px 8px}
+  .kube-lifecycle__track{margin:22px 0;overflow-x:auto;grid-template-columns:repeat(5,minmax(104px,1fr));padding-bottom:8px}
+  .kube-life-step small{font-size:9px}
+  .kube-lifecycle__pod{flex-wrap:wrap}
+  .kube-pod-state{margin-left:60px}
+}
+@media(prefers-reduced-motion:reduce){
+  .kube-edge.is-lit{animation:none;stroke-dasharray:none}
+  .kube-story__wire span{animation:none}
+}
