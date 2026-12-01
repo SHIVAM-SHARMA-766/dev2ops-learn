@@ -1,0 +1,20 @@
+/* Visual-first lesson presentation. */
+@media (min-width: 1041px) {
+ .player { grid-template-columns: 232px minmax(0, 1fr) 304px; }
+ .player__stage { padding: 22px 28px 0; }
+ .stage__head { margin-bottom: 18px; }
+ .stage__title { font-size: clamp(25px, 2vw, 32px); }
+ .stage__canvas { min-height: clamp(460px, calc(100vh - 245px), 780px); padding: clamp(24px, 3vw, 44px); border-radius: 18px; background: radial-gradient(ellipse at 50% 48%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 66%), var(--canvas-bg), repeating-linear-gradient(0deg, transparent 0 29px, var(--grid) 29px 30px), repeating-linear-gradient(90deg, transparent 0 29px, var(--grid) 29px 30px); background-blend-mode: normal; box-shadow: inset 0 1px 0 rgba(255,255,255,.22), var(--shadow); }
+ .player__rail { background: color-mix(in srgb, var(--surface) 94%, var(--accent) 6%); }
+ .rail__scroll { padding: 26px 22px 12px; }
+ .rail__body { font-size: 14px; line-height: 1.72; }
+ .stage__timeline { padding: 14px 0 18px; }
+ .w-illus, .w-term, .w-build, .w-code, .w-compare { max-width: min(100%, 820px); }
+ .w-staged { max-width: min(100%, 680px); }
+ .w-node { padding: 11px 16px; border-radius: 12px; }
+ .w-node__label { font-size: 13px; }
+ .w-node__sub { font-size: 11px; }
+}
+@media (min-width: 601px) and (max-width: 1040px) { .stage__canvas { min-height: min(64vw, 620px); padding: 28px; } .player__stage { padding: 20px 24px 0; } }
+@media (prefers-reduced-motion: reduce) { .stage__canvas, .stage__canvas * { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+@media (max-width: 600px) { .stage__canvas { background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%), var(--canvas-bg); } }

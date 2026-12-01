@@ -1,0 +1,60 @@
+title: Inside a Kubernetes cluster
+summary: Trace how a request to create a workload becomes a running Pod.
+minutes: 12
+difficulty: beginner
+order: 1
+
+scene:
+  widget: packetJourney
+  nodes:
+    - { id: kubectl, label: kubectl, sub: your request, x: 12, y: 50, icon: terminal }
+    - { id: api, label: API server, sub: cluster front door, x: 34, y: 50, logo: kubernetes }
+    - { id: etcd, label: etcd, sub: cluster state, x: 55, y: 18 }
+    - { id: scheduler, label: Scheduler, sub: chooses a node, x: 57, y: 78 }
+    - { id: kubelet, label: Kubelet, sub: runs the Pod, x: 82, y: 50 }
+    - { id: pod, label: Pod, sub: your workload, x: 95, y: 78 }
+  path: [kubectl, api, scheduler, kubelet, pod]
+
+steps:
+  - kind: OVERVIEW
+    title: Two halves make a cluster
+    label: Cluster map
+    body: >
+      A Kubernetes cluster has a **control plane** and one or more **worker
+      nodes**. The control plane makes global decisions and stores the desired
+      state. Worker nodes provide the place where your Pods run.
+  - kind: REQUEST
+    title: kubectl talks to the API server
+    label: API request
+    body: >
+      When you apply a manifest, kubectl sends an API request. The API server
+      authenticates and validates it, then exposes the Kubernetes API used by
+      the rest of the system.
+  - kind: STATE
+    title: The cluster state is stored
+    label: etcd
+    body: >
+      etcd is the consistent key-value store for Kubernetes cluster data. The
+      API server reads and writes cluster objects through it. It is not a place
+      where your application containers run.
+  - kind: SCHEDULING
+    title: The scheduler chooses a worker node
+    label: Scheduler
+    body: >
+      The scheduler watches for Pods that have not been assigned to a node. It
+      evaluates available resources and scheduling constraints, then binds the
+      Pod to a suitable node.
+  - kind: NODE
+    title: The kubelet makes the Pod happen
+    label: Kubelet
+    body: >
+      On the chosen worker, the kubelet observes the Pod specification and
+      works with the container runtime to make the containers run. The Pod is
+      the smallest deployable unit in Kubernetes — not an individual container.
+    callout: { kind: REMEMBER, text: The scheduler selects a node; the kubelet on that node makes the Pod's containers run. }
+
+quiz:
+  - question: Which component chooses a node for an unscheduled Pod?
+    options: [API server, Scheduler, etcd, kubelet]
+    answer: 1
+    explanation: The scheduler selects a suitable worker node based on resources and constraints.

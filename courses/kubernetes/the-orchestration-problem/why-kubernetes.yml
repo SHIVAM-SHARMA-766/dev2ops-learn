@@ -1,0 +1,62 @@
+title: Why does Kubernetes exist?
+summary: Follow one app as a single server becomes a fragile bottleneck.
+minutes: 9
+difficulty: beginner
+order: 1
+
+scene:
+  widget: diagram
+  nodes:
+    - { id: app, label: Your app, sub: one container, x: 18, y: 50 }
+    - { id: server, label: One server, sub: manual operations, x: 50, y: 50 }
+    - { id: traffic, label: Traffic spike, sub: capacity runs out, x: 82, y: 24 }
+    - { id: failure, label: Server failure, sub: app goes offline, x: 82, y: 76 }
+    - { id: cluster, label: Kubernetes cluster, sub: desired state + automation, x: 50, y: 50 }
+  edges: [[app, server], [server, traffic], [server, failure], [app, cluster]]
+  active:
+    - [app]
+    - [app, server]
+    - [app, server, traffic]
+    - [app, server, failure]
+    - [app, cluster]
+
+steps:
+  - kind: STORY
+    title: It starts with one healthy app
+    label: One app
+    body: >
+      Your team ships a web app in a container. On one server, it works. At
+      first, deploying it is simple: start the container and watch the logs.
+    callout: { kind: STARTING POINT, text: One container on one machine is manageable — until the world depends on it. }
+  - kind: PROBLEM
+    title: The server becomes the bottleneck
+    label: One server
+    body: >
+      More users arrive. You need more copies of the app, but someone must
+      decide where they run, start them, connect traffic and keep track of them.
+  - kind: FAILURE
+    title: Traffic doesn't wait for you
+    label: Traffic spike
+    body: >
+      A traffic spike arrives before an operator can react. The server runs out
+      of capacity. Adding containers by hand is slow and easy to get wrong.
+  - kind: FAILURE
+    title: Machines fail
+    label: Server fails
+    body: >
+      A machine can reboot, lose its network or disappear entirely. Containers
+      on that machine disappear with it. Someone has to notice and restore service.
+  - kind: SOLUTION
+    title: Describe the outcome; let the system work
+    label: Orchestrate
+    body: >
+      Kubernetes is a container orchestration system. You declare the state you
+      want — for example, three replicas — and Kubernetes continually works to
+      make the running cluster match that declaration.
+    callout: { kind: KEY IDEA, text: Kubernetes does not make failures impossible. It automates the response to many failures and keeps reconciling toward your desired state. }
+
+quiz:
+  - question: What is the main job of Kubernetes?
+    options: [Build container images, Orchestrate containers toward a desired state, Replace Linux, Write application code]
+    answer: 1
+    explanation: Kubernetes schedules and manages containerized workloads across a cluster.

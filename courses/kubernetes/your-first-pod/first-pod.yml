@@ -1,0 +1,54 @@
+title: Your first Pod
+summary: Create a Pod, follow its lifecycle and inspect what Kubernetes reports.
+minutes: 10
+difficulty: beginner
+order: 1
+
+scene:
+  widget: stagedReveal
+  items:
+    - { label: Pod object created, note: The API server accepts the Pod specification. }
+    - { label: Node assigned, note: The scheduler binds the Pod to a worker node. }
+    - { label: Container starting, note: The kubelet asks the runtime to start the container. }
+    - { label: Pod running, note: The container is running; readiness is a separate signal. }
+
+steps:
+  - kind: CONCEPT
+    title: A Pod is the unit Kubernetes schedules
+    label: Pod object
+    body: >
+      A Pod wraps one or more tightly-coupled containers that share network
+      identity and can share storage volumes. Most beginner workloads use one
+      application container per Pod, but a Pod is not just another word for container.
+  - kind: LIFECYCLE
+    title: Kubernetes accepts the Pod specification
+    label: Created
+    body: >
+      The API server stores the Pod object. At this point the object exists, but
+      that does not mean the application container is already running.
+  - kind: SCHEDULING
+    title: A worker node is selected
+    label: Scheduled
+    body: >
+      The scheduler selects a node that satisfies the Pod's resource requests
+      and scheduling rules. The Pod is now bound to that node.
+  - kind: STARTUP
+    title: The kubelet starts the container
+    label: Starting
+    body: >
+      The kubelet on that node asks the container runtime to prepare and start
+      the container. Image pulls, volume mounts and startup can still fail.
+  - kind: RUNNING
+    title: Running is not the same as ready
+    label: Running
+    body: >
+      Once the container is running, the Pod phase can become Running. Your app
+      may still need time before it can serve traffic. Readiness probes let
+      Kubernetes know when a container is ready to receive requests.
+    callout: { kind: NEXT STEP, text: In the next lesson, a Deployment will manage replicas and replace Pods when needed. }
+
+quiz:
+  - question: What is the smallest deployable unit in Kubernetes?
+    options: [Container, Pod, Node, Cluster]
+    answer: 1
+    explanation: Kubernetes schedules Pods; a Pod contains one or more containers.
