@@ -5,7 +5,7 @@
   "level": "Beginner → Advanced",
   "icon": "☸️",
   "accent": "violet",
-  "status": "draft",
+  "status": "published",
   "order": 2,
   "chapters": [
     { "slug": "the-orchestration-problem", "title": "Why orchestration exists" },
